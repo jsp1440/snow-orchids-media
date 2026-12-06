@@ -39,6 +39,24 @@ Other tools:
 - `node tools/test-preview.mjs` smoke-tests the interactive player: launch, play, pause, scrub,
   restart, the end-stop and console errors.
 
+## 90-second trailer
+
+`output/snow-orchids-trailer-90s.mp4` (1080p, 64.8 MB) and `output/snow-orchids-trailer-90s-720p.mp4`
+(12.4 MB, for email and sharing) last exactly 90.0 s (2,700 frames at 30 fps). The trailer is built from material
+already in this repository:
+
+- Story set-up: paintings from `paintings/story/` with a slow Ken Burns move, and four narrator lines
+  from `audio/c1`–`audio/c2`: the North Pole opening, "She can't fly", "The Saga of Winter's Bloom" and
+  "Five flowers, in five special places".
+- The journey: cuts from the 60-second cinematic, alternating with the matching chapter paintings
+  (fairy slipper, snow leopard, waterfall, phantom orchid, Rockies, the Andes and *Myrosmodes*).
+- Finale: the elixir bowl, the 3D constellation and title, then an end card reading "Watch the full story".
+- Music: `song-1.mp3`, kept low under the narration, then full for the journey, fading out over the last 4 s.
+
+Rebuild it with `node tools/make-trailer.mjs`. It needs Playwright and FFmpeg, uses the existing 60 s render
+and takes about 6 minutes. Make the 720p copy with:
+`ffmpeg -i output/snow-orchids-trailer-90s.mp4 -vf scale=1280:720 -b:v 1000k -c:a aac -b:a 128k -movflags +faststart output/snow-orchids-trailer-90s-720p.mp4`.
+
 ## Timeline (exactly 60.0 s, 30 fps = 1800 frames)
 
 | Time | Scene | Orchid reveal |
@@ -73,6 +91,7 @@ differs from `rune-pleione.jpg` in this repository, so one of the two should be 
 ## Asset credits
 
 - Music: `song-1.mp3`–`song-4.mp3` from this repository, used with the owner's permission.
+- Trailer only: story paintings and narration from `paintings/story/` and `audio/` in this repository.
 - `earth-december.jpg.jpg` from this repository is used as the globe texture. It looks like NASA's
   public-domain Blue Marble (December), but its source should be confirmed.
 - No other external assets are used.
