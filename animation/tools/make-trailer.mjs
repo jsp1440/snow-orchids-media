@@ -22,7 +22,8 @@ const CINE = path.join(ANIM, 'output', 'snow-orchids-60s.mp4');
 const FPS = 30, W = 1920, H = 1080, XF = 0.5, TOTAL = 90;
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'trailer-'));
 const P = (n) => path.join(ROOT, 'paintings', 'story', n + '.jpg');
-const N = (n) => path.join(ROOT, 'audio', n.split('-')[0], n + '.mp3');
+// A narration id (c2-p065-03) or a file under animation/ (audio/trailer-six-orchids.mp3).
+const N = (n) => (n.endsWith('.mp3') ? path.join(ANIM, n) : path.join(ROOT, 'audio', n.split('-')[0], n + '.mp3'));
 
 // kind: 'img' (painting, Ken Burns) | 'clip' (cut from the 3D cinematic) | 'card' (end card)
 // narr: [[clipId, offsetWithinSegment], ...]   cap: on-screen caption
@@ -30,8 +31,8 @@ const SEGMENTS = [
   { kind: 'img', src: 'ch1-village', dur: 5.2, kb: 'in', narr: [['c1-p000-01', 0.6]] },
   { kind: 'img', src: 'cover', dur: 5.4, kb: 'out' },
   { kind: 'img', src: 'ch1-portrait-team', dur: 6.4, kb: 'in', narr: [['c1-p054-03', 0.3]] },
-  { kind: 'img', src: 'ch2-blue-book', dur: 3.4, kb: 'in', narr: [['c2-p048-04', 0.4]] },
-  { kind: 'img', src: 'ch3-sleigh-northern-lights', dur: 5.4, kb: 'out', narr: [['c2-p065-03', 0.2]] },
+  { kind: 'img', src: 'ch2-blue-book', dur: 3.4, kb: 'in', narr: [['audio/trailer-winterbreath-saga.mp3', 0.25]] },
+  { kind: 'img', src: 'ch3-sleigh-northern-lights', dur: 5.4, kb: 'out', narr: [['audio/trailer-six-orchids.mp3', 0.2]] },
   // The journey: 3D flight, then the matching story painting.
   { kind: 'clip', start: 1.4, dur: 7.2 },
   { kind: 'img', src: 'ch3-fairy-slipper', dur: 2.6, kb: 'in' },
@@ -72,7 +73,8 @@ async function renderOverlays() {
     .t2{font:400 76px/1.15 Cinzel,serif;letter-spacing:.08em;margin-top:22px;color:#fff;text-shadow:0 0 34px rgba(150,190,255,.55)}
     .rule{width:520px;height:2px;margin:44px 0 36px;background:linear-gradient(90deg,transparent,#f0c66b,transparent)}
     .t3{font:italic 500 60px/1.2 Corm,serif;color:#fff2d6}
-    .t4{font:italic 500 40px/1.2 Corm,serif;color:#c8d2f0;margin-top:18px}`;
+    .t4{font:italic 500 40px/1.2 Corm,serif;color:#c8d2f0;margin-top:18px}
+    .t5{font:400 46px/1.2 Cinzel,serif;letter-spacing:.06em;color:#ffe7ae;margin-top:16px;text-shadow:0 0 22px rgba(255,200,90,.5)}`;
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: W, height: H } });
   const shot = async (html, file) => {
@@ -86,7 +88,7 @@ async function renderOverlays() {
     if (s.cap) await shot(`<div class=cap>${s.cap}</div>`, path.join(TMP, `ov${i}.png`));
     if (s.kind === 'card') await shot(`<div class=card><div class=t1>SANTA CLAUS</div>
       <div class=t2>AND THE QUEST FOR<br>THE SNOW ORCHIDS</div><div class=rule></div>
-      <div class=t3>Watch the full story</div><div class=t4>Five snow orchids · five corners of the world</div></div>`,
+      <div class=t3>Read the full story at</div><div class=t5>snoworchids.orchidcontinuum.org</div></div>`,
       path.join(TMP, `ov${i}.png`));
   }
   await browser.close();

@@ -46,11 +46,12 @@ Other tools:
 already in this repository:
 
 - Story set-up: paintings from `paintings/story/` with a slow Ken Burns move, and four narrator lines
-  from `audio/c1`–`audio/c2`: the North Pole opening, "She can't fly", "The Saga of Winter's Bloom" and
-  "Five flowers, in five special places".
+  from `audio/c1`–`audio/c2`: the North Pole opening, "She can't fly", "The Saga of the Winterbreath Verse" (re-recorded for the trailer as `audio/trailer-winterbreath-saga.mp3`) and
+  the Winterbreath Verse line, re-recorded for the trailer as "Six orchids, in six special places" (`audio/trailer-six-orchids.mp3`,
+  Mrs. Claus's Kokoro voice af_heart, the same voice and settings as the story recording).
 - The journey: cuts from the 60-second cinematic, alternating with the matching chapter paintings
   (fairy slipper, snow leopard, waterfall, phantom orchid, Rockies, the Andes and *Myrosmodes*).
-- Finale: the elixir bowl, the 3D constellation and title, then an end card reading "Watch the full story".
+- Finale: the elixir bowl, the 3D constellation and title, then an end card reading "Read the full story at snoworchids.orchidcontinuum.org".
 - Music: `song-1.mp3`, kept low under the narration, then full for the journey, fading out over the last 4 s.
 
 Rebuild it with `node tools/make-trailer.mjs`. It needs Playwright and FFmpeg, uses the existing 60 s render
@@ -75,7 +76,7 @@ Preview, scrubbing and export therefore always show identical frames.
 
 - `src/main.js`: renderer, bloom, timeline, on-screen titles and captions, transitions, controls, audio sync, export hook.
 - `src/scenes.js`: the six scenes, each with its world, flight path, environment, camera keyframes and reveal.
-- `src/characters.js`: Santa, the sleigh, the reindeer (with a flying-gallop leg cycle) and the harness.
+- `src/characters.js`: Santa, Mrs. Claus, the sleigh, the reindeer (with a flying-gallop leg cycle) and the harness.
 - `src/orchids.js`: procedural orchid models, with morphology notes at the top of the file.
 - `src/sky.js`, `src/particles.js`, `src/world.js`, `src/textures.js`: sky, aurora, moon, snow, magic trail and motes, mist, terrain, trees and rocks.
 - `vendor/`: Three.js r170 (MIT) and the Cinzel and Cormorant Garamond fonts (SIL OFL), copied into the folder so it works offline.
