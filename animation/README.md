@@ -45,8 +45,9 @@ Other tools:
 (12.4 MB, for email and sharing) last exactly 90.0 s (2,700 frames at 30 fps). The trailer is built from material
 already in this repository:
 
-- Story set-up: paintings from `paintings/story/` with a slow Ken Burns move, and three narrator lines
-  from `audio/c1`–`audio/c2`: the North Pole opening, "She can't fly" and "The Saga of Winter's Bloom".
+- Story set-up: paintings from `paintings/story/` with a slow Ken Burns move, and four narrator lines
+  from `audio/c1`–`audio/c2`: the North Pole opening, "She can't fly", "The Saga of Winter's Bloom" and
+  the Winterbreath Verse line "Five flowers, in five special places".
 - The journey: cuts from the 60-second cinematic, alternating with the matching chapter paintings
   (fairy slipper, snow leopard, waterfall, phantom orchid, Rockies, the Andes and *Myrosmodes*).
 - Finale: the elixir bowl, the 3D constellation and title, then an end card reading "Read the full story at snoworchids.orchidcontinuum.org".
