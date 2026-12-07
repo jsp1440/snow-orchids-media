@@ -31,7 +31,7 @@ const SEGMENTS = [
   { kind: 'img', src: 'cover', dur: 5.4, kb: 'out' },
   { kind: 'img', src: 'ch1-portrait-team', dur: 6.4, kb: 'in', narr: [['c1-p054-03', 0.3]] },
   { kind: 'img', src: 'ch2-blue-book', dur: 3.4, kb: 'in', narr: [['c2-p048-04', 0.4]] },
-  { kind: 'img', src: 'ch3-sleigh-northern-lights', dur: 5.4, kb: 'out', narr: [['c2-p065-03', 0.2]] },
+  { kind: 'img', src: 'ch3-sleigh-northern-lights', dur: 5.4, kb: 'out' },
   // The journey: 3D flight, then the matching story painting.
   { kind: 'clip', start: 1.4, dur: 7.2 },
   { kind: 'img', src: 'ch3-fairy-slipper', dur: 2.6, kb: 'in' },

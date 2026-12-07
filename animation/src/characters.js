@@ -26,6 +26,9 @@ const M = {
   giftA: std('#2f6fb3', { r: 0.5 }),
   giftB: std('#c9a227', { r: 0.4, m: 0.4 }),
   giftC: std('#2e8a57', { r: 0.5 }),
+  green: std('#2f6b3f', { r: 0.75 }),
+  capeRed: std('#a3172c', { r: 0.55, m: 0.05 }),
+  hair: std('#eeeae4', { r: 0.85 }),
 };
 
 function mesh(geo, mat, x = 0, y = 0, z = 0) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); return m; }
@@ -132,7 +135,45 @@ export function createSleigh() {
   const mitL = mesh(new THREE.SphereGeometry(0.1, 12, 8), M.mitten), mitR = mitL.clone();
   const cuffL = mesh(new THREE.TorusGeometry(0.1, 0.035, 6, 16), M.fur), cuffR = cuffL.clone();
   santa.add(armL, armR, mitL, mitR, cuffL, cuffR);
+  // Santa slides over (and is a touch smaller) to share the seat with Mrs. Claus.
+  santa.position.x = -0.3;
+  santa.scale.setScalar(0.86);
   g.add(santa);
+
+  // ---- Mrs. Claus (after the story paintings: white braided hair, round glasses,
+  //      green dress, red cape trimmed with white fur) ----
+  const mrs = new THREE.Group();
+  mrs.position.set(0.4, 0.92, -0.5);
+  mrs.scale.setScalar(0.9);
+  const dress = mesh(new THREE.CylinderGeometry(0.27, 0.42, 0.78, 24), M.green, 0, 0.39, 0);
+  const capeGeo = new THREE.CylinderGeometry(0.31, 0.47, 0.72, 24, 1, true, Math.PI * 0.5, Math.PI);
+  const cape = mesh(capeGeo, M.capeRed, 0, 0.42, -0.01); // back half, open at the front
+  const capeHem = mesh(new THREE.TorusGeometry(0.47, 0.05, 8, 24, Math.PI), M.fur, 0, 0.07, -0.01); capeHem.rotation.x = Math.PI / 2; capeHem.rotation.z = Math.PI;
+  const collar = mesh(new THREE.TorusGeometry(0.25, 0.07, 8, 24), M.fur, 0, 0.8, 0); collar.rotation.x = Math.PI / 2;
+  const apron = mesh(new THREE.BoxGeometry(0.34, 0.5, 0.04), M.fur, 0, 0.3, 0.37); apron.rotation.x = -0.28;
+  mrs.add(dress, cape, capeHem, collar, apron);
+  const mHead = new THREE.Group(); mHead.position.set(0, 1.06, 0.02);
+  const mFace = ellipsoid(0.21, 1, 1.05, 1, M.skin);
+  const mNose = mesh(new THREE.SphereGeometry(0.04, 10, 8), M.cheek, 0, -0.01, 0.2);
+  const mCheekL = mesh(new THREE.SphereGeometry(0.055, 12, 8), M.cheek, 0.11, -0.05, 0.15), mCheekR = mCheekL.clone(); mCheekR.position.x = -0.11;
+  const mEyeL = mesh(new THREE.SphereGeometry(0.022, 8, 6), M.dark, 0.07, 0.04, 0.19), mEyeR = mEyeL.clone(); mEyeR.position.x = -0.07;
+  const lensL = mesh(new THREE.TorusGeometry(0.052, 0.009, 6, 18), M.gold, 0.075, 0.04, 0.205), lensR = lensL.clone(); lensR.position.x = -0.075;
+  const bridge = mesh(new THREE.BoxGeometry(0.05, 0.01, 0.01), M.gold, 0, 0.05, 0.21);
+  const mHair = ellipsoid(0.225, 1.06, 0.95, 1.0, M.hair); mHair.position.set(0, 0.06, -0.04);
+  const fringe = ellipsoid(0.2, 1.05, 0.38, 0.6, M.hair); fringe.position.set(0, 0.15, 0.08);
+  const bun = mesh(new THREE.SphereGeometry(0.1, 14, 10), M.hair, 0, 0.22, -0.14);
+  mHead.add(mHair, fringe, bun, mFace, mNose, mCheekL, mCheekR, mEyeL, mEyeR, lensL, lensR, bridge);
+  // braid over her right shoulder, tied with a green ribbon
+  for (let i = 0; i < 6; i++) mHead.add(mesh(new THREE.SphereGeometry(0.055 - i * 0.004, 10, 8), M.hair, -0.17 - i * 0.012, -0.12 - i * 0.075, 0.06 + i * 0.02));
+  mHead.add(mesh(new THREE.TorusGeometry(0.04, 0.015, 6, 12), M.green, -0.24, -0.56, 0.17));
+  mrs.add(mHead);
+  const mShL = new THREE.Vector3(0.27, 0.72, 0.0), mShR = new THREE.Vector3(-0.27, 0.72, 0.0);
+  const mArmL = makeStrap(0.085, M.capeRed), mArmR = makeStrap(0.085, M.capeRed);
+  const mHandL = mesh(new THREE.SphereGeometry(0.075, 12, 8), M.skin), mHandR = mHandL.clone();
+  const mCuffL = mesh(new THREE.TorusGeometry(0.085, 0.03, 6, 16), M.fur), mCuffR = mCuffL.clone();
+  mrs.add(mArmL, mArmR, mHandL, mHandR, mCuffL, mCuffR);
+  g.add(mrs);
+  const mhL = new THREE.Vector3(), mhR = new THREE.Vector3();
 
   // sack of gifts behind Santa
   const sackGeo = new THREE.SphereGeometry(0.6, 32, 20);
@@ -182,6 +223,18 @@ export function createSleigh() {
       mitL.position.copy(hL); mitR.position.copy(hR);
       cuffL.position.copy(hL).lerp(shL, 0.12); cuffR.position.copy(hR).lerp(shR, 0.12);
       cuffL.lookAt(santa.localToWorld(shL.clone())); cuffR.lookAt(santa.localToWorld(shR.clone()));
+      // Mrs. Claus: looks about, hands in her lap, now and then a wave from the outside arm.
+      mrs.rotation.z = Math.sin(t * 1.3 + 0.8) * 0.035;
+      mHead.rotation.y = 0.15 + Math.sin(t * 0.43 + 1.7) * 0.25;
+      mHead.rotation.x = Math.sin(t * 0.9 + 0.4) * 0.05;
+      const wv = Math.min(1, Math.max(0, (Math.sin(t * 0.37 + 2.0) - 0.55) * 4));
+      mhR.set(-0.08, 0.42, 0.42);
+      mhL.set(0.14 + 0.24 * wv, 0.42 + 0.72 * wv, 0.42 + 0.02 * wv + Math.sin(t * 7.0) * 0.06 * wv);
+      mhL.x += Math.sin(t * 7.0) * 0.07 * wv;
+      setStrap(mArmL, mShL, mhL); setStrap(mArmR, mShR, mhR);
+      mHandL.position.copy(mhL); mHandR.position.copy(mhR);
+      mCuffL.position.copy(mhL).lerp(mShL, 0.12); mCuffR.position.copy(mhR).lerp(mShR, 0.12);
+      mCuffL.lookAt(mrs.localToWorld(mShL.clone())); mCuffR.lookAt(mrs.localToWorld(mShR.clone()));
       const fl = 0.85 + 0.15 * Math.sin(t * 13.0) * Math.sin(t * 7.3);
       light.intensity = 6 * fl;
       halo.material.opacity = 0.75 + 0.2 * fl;
