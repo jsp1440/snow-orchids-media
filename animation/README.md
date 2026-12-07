@@ -46,7 +46,7 @@ Other tools:
 already in this repository:
 
 - Story set-up: paintings from `paintings/story/` with a slow Ken Burns move, and four narrator lines
-  from `audio/c1`–`audio/c2`: the North Pole opening, "She can't fly", "The Saga of Winter's Bloom" and
+  from `audio/c1`–`audio/c2`: the North Pole opening, "She can't fly", "The Saga of the Winterbreath Verse" (re-recorded for the trailer as `audio/trailer-winterbreath-saga.mp3`) and
   the Winterbreath Verse line, re-recorded for the trailer as "Six flowers, in six special places" (`audio/trailer-six-flowers.mp3`,
   Mrs. Claus's Kokoro voice af_heart, the same voice and settings as the story recording).
 - The journey: cuts from the 60-second cinematic, alternating with the matching chapter paintings
