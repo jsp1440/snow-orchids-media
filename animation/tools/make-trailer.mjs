@@ -72,7 +72,8 @@ async function renderOverlays() {
     .t2{font:400 76px/1.15 Cinzel,serif;letter-spacing:.08em;margin-top:22px;color:#fff;text-shadow:0 0 34px rgba(150,190,255,.55)}
     .rule{width:520px;height:2px;margin:44px 0 36px;background:linear-gradient(90deg,transparent,#f0c66b,transparent)}
     .t3{font:italic 500 60px/1.2 Corm,serif;color:#fff2d6}
-    .t4{font:italic 500 40px/1.2 Corm,serif;color:#c8d2f0;margin-top:18px}`;
+    .t4{font:italic 500 40px/1.2 Corm,serif;color:#c8d2f0;margin-top:18px}
+    .t5{font:400 46px/1.2 Cinzel,serif;letter-spacing:.06em;color:#ffe7ae;margin-top:16px;text-shadow:0 0 22px rgba(255,200,90,.5)}`;
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: W, height: H } });
   const shot = async (html, file) => {
@@ -86,7 +87,7 @@ async function renderOverlays() {
     if (s.cap) await shot(`<div class=cap>${s.cap}</div>`, path.join(TMP, `ov${i}.png`));
     if (s.kind === 'card') await shot(`<div class=card><div class=t1>SANTA CLAUS</div>
       <div class=t2>AND THE QUEST FOR<br>THE SNOW ORCHIDS</div><div class=rule></div>
-      <div class=t3>Watch the full story</div><div class=t4>Five snow orchids · five corners of the world</div></div>`,
+      <div class=t3>Read the full story at</div><div class=t5>snoworchids.orchidcontinuum.org</div></div>`,
       path.join(TMP, `ov${i}.png`));
   }
   await browser.close();

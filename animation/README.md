@@ -50,7 +50,7 @@ already in this repository:
   "Five flowers, in five special places".
 - The journey: cuts from the 60-second cinematic, alternating with the matching chapter paintings
   (fairy slipper, snow leopard, waterfall, phantom orchid, Rockies, the Andes and *Myrosmodes*).
-- Finale: the elixir bowl, the 3D constellation and title, then an end card reading "Watch the full story".
+- Finale: the elixir bowl, the 3D constellation and title, then an end card reading "Read the full story at snoworchids.orchidcontinuum.org".
 - Music: `song-1.mp3`, kept low under the narration, then full for the journey, fading out over the last 4 s.
 
 Rebuild it with `node tools/make-trailer.mjs`. It needs Playwright and FFmpeg, uses the existing 60 s render
